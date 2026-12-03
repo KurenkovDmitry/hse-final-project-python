@@ -19,3 +19,12 @@ class Student(Base):
     faculty: Mapped[str] = mapped_column(String(100), nullable=False)
     course: Mapped[str] = mapped_column(String(100), nullable=False)
     grade: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class StudentRevision(Base):
+    """Кеш."""
+
+    __tablename__ = "student_revision"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    version: Mapped[str] = mapped_column(String(32))
